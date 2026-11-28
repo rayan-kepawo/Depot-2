@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UHAMBO VOYAGES - Réservation de billets</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            // https://dashboard.emailjs.com/admin/account
+            emailjs.init({
+                publicKey: "kPCNXncQJPzwxJKbf",
+            });
+        })();
+    </script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-earth-africa"></i> UHAMBO <span>VOYAGES</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Accueil</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#offres">Offres</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions" style="display: flex; gap: 15px; align-items: center;">
+            <a href="php/mes_reservations.php" class="btn-login" style="text-decoration:none;"><i class="fa-solid fa-ticket"></i> Mes Billets</a>
+            <a href="login.html" class="btn-login" style="text-decoration:none;"><i class="fa-regular fa-user"></i> Connexion</a>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Découvrez le monde avec Uhambo</h1>
+            <p>Réservez vos billets pour les meilleures destinations au meilleur prix.</p>
+        </div>
+
+        <!-- Booking Widget with Glassmorphism -->
+        <div class="booking-widget">
+            <div class="booking-tabs class-tabs" style="margin-bottom:0; border-bottom: none;">
+                <button class="tab active" data-class="classique"><i class="fa-solid fa-star-half-stroke"></i>
+                    Classique</button>
+                <button class="tab" data-class="vip"><i class="fa-solid fa-star"></i> VIP</button>
+            </div>
+            <form class="booking-form" id="bookingForm" action="php/reserve.php" method="get">
+                <div class="form-group">
+                    <label>De (Départ)</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" name="depart" value="Yaoundé" readonly
+                            style="background-color: rgba(255,255,255,0.1); cursor: not-allowed; color: black;">
+                    </div>
+                </div>
+                <!-- Hidden input pour la classe -->
+                <input type="hidden" id="classeInput" name="classe" value="classique">
+                <div class="form-group">
+                    <label>À (Arrivée)</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <select name="destination" required>
+                            <option value="" disabled selected>Choisissez une destination</option>
+                            <option value="bangangte">Bangangté</option>
+                            <option value="douala">Douala</option>
+                            <option value="bafoussam">Bafoussam</option>
+                            <option value="dschang">Dschang</option>
+                            <option value="mbouda">Mbouda</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Date de départ</label>
+                    <div class="input-with-icon">
+                        <i class="fa-regular fa-calendar"></i>
+                        <input type="date" name="date" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="flex: 0.7;">
+                    <label>Passagers</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-user-group"></i>
+                        <input type="number" min="1" max="10" value="1" name="passagers" required style="width: 100%;">
+                    </div>
+                </div>
+                <div class="form-group btn-group">
+                    <button type="submit" class="btn-search"><i class="fa-solid fa-magnifying-glass"></i>
+                        Rechercher</button>
+                </div>
+            </form>
+        </div>
+    </header>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="popular-destinations">
+        <h2>Nos Destinations</h2>
+        <p class="section-subtitle">Où souhaitez-vous voyager ensuite ?</p>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-img"
+                    style="background-image: url('photo/bus_1.jpg');">
+                    <div class="card-badge">Plus demandé</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Douala</h3>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                    </div>
+                    <p>Voyagez vers la capitale économique en tout confort et sécurité.</p>
+                    <div class="card-footer">
+                        <div class="price">
+                            <span>À partir de</span>
+                            <strong data-dest="douala">6 000 FCFA</strong>
+                        </div>
+                        <button class="btn-book">Réserver</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img"
+                    style="background-image: url('photo/bus_2.jpg');">
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Bafoussam</h3>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                    </div>
+                    <p>Découvrez la beauté de l'Ouest avec nos bus climatisés.</p>
+                    <div class="card-footer">
+                        <div class="price">
+                            <span>À partir de</span>
+                            <strong data-dest="bafoussam">6 000 FCFA</strong>
+                        </div>
+                        <button class="btn-book">Réserver</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img"
+                    style="background-image: url('photo/bus_3.jpg');">
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Bangangté</h3>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                    </div>
+                    <p>Un trajet direct et rapide vers la cité de la Noblesse.</p>
+                    <div class="card-footer">
+                        <div class="price">
+                            <span>À partir de</span>
+                            <strong data-dest="bangangte">5 000 FCFA</strong>
+                        </div>
+                        <button class="btn-book">Réserver</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img"
+                    style="background-image: url('photo/bus_4.jpg');">
+                    <div class="card-badge">Trajet VIP</div>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Dschang</h3>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.8</div>
+                    </div>
+                    <p>Profitez de notre service VIP pour arriver frais et dispos dans la ville universitaire.</p>
+                    <div class="card-footer">
+                        <div class="price">
+                            <span>À partir de</span>
+                            <strong data-dest="dschang">5 000 FCFA</strong>
+                        </div>
+                        <button class="btn-book">Réserver</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img"
+                    style="background-image: url('photo/bus_5.jpg');">
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Mbouda</h3>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                    </div>
+                    <p>Découvrez Mbouda, le cœur des Bamboutos, à bord de nos bus tout confort.</p>
+                    <div class="card-footer">
+                        <div class="price">
+                            <span>À partir de</span>
+                            <strong data-dest="mbouda">5 000 FCFA</strong>
+                        </div>
+                        <button class="btn-book">Réserver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offres Section -->
+    <section id="offres" class="special-offers">
+        <h2>Offres Spéciales</h2>
+        <p class="section-subtitle">Profitez de nos meilleures réductions du moment</p>
+        <div class="offers-container">
+            <div class="offer-card">
+                <div class="offer-discount">VIP</div>
+                <div class="offer-content">
+                    <h3>Yaoundé - Douala (VIP)</h3>
+                    <p>Voyagez avec le maximum de confort : wifi à bord, sièges inclinables, collations.</p>
+                    <div class="offer-price">8 000 FCFA <span>10 000 FCFA</span></div>
+                    <button class="btn-offer">Voir l'offre</button>
+                </div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-discount">Aller-Retour</div>
+                <div class="offer-content">
+                    <h3>Yaoundé - Bafoussam (Classique)</h3>
+                    <p>Réservez votre aller-retour en classe classique et économisez sur votre trajet.</p>
+                    <div class="offer-price">11 000 FCFA <span>12 000 FCFA</span></div>
+                    <button class="btn-offer">Voir l'offre</button>
+                </div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-discount">Étudiant</div>
+                <div class="offer-content">
+                    <h3>Yaoundé - Dschang (Classique)</h3>
+                    <p>Tarif préférentiel pour les étudiants sur présentation de la carte étudiante valide.</p>
+                    <div class="offer-price">4 500 FCFA <span>5 000 FCFA</span></div>
+                    <button class="btn-offer">Voir l'offre</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Prêt à voyager ?</h2>
+                <p>Contactez notre équipe d'experts pour organiser le voyage de vos rêves. Nous sommes disponibles pour
+                    répondre à toutes vos questions.</p>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Avenue des Champs-Élysées, 75008 Paris</li>
+                    <li><i class="fa-solid fa-phone"></i> +237678901234</li>
+                    <li><i class="fa-solid fa-envelope"></i> contact@uhambo-voyages.fr</li>
+                </ul>
+            </div>
+            <div class="contact-form-container">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <input type="text" name="user_name" placeholder="Votre Nom" required>
+                        <input type="email" name="user_email" placeholder="Votre Email" required>
+                    </div>
+                    <input type="text" name="subject" placeholder="Sujet de votre message" required>
+                    <textarea name="message" placeholder="Comment pouvons-nous vous aider ?" rows="4" required></textarea>
+                    <button type="submit" class="btn-submit">Envoyer mon message <i
+                            class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2><i class="fa-solid fa-earth-africa"></i> UHAMBO <span>VOYAGES</span></h2>
+                <p>Votre partenaire de confiance pour explorer le monde et créer des souvenirs inoubliables.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="a_propos.html">À propos de nous</a></li>
+                    <li><a href="#">Conditions de réservation</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact</h3>
+                <p><i class="fa-solid fa-phone"></i> +237678901234</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@uhambo-voyages.fr</p>
+                <div class="social-links">
+                    <a href="www.facebook.com"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="www.twitter.com"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Uhambo Voyages. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
