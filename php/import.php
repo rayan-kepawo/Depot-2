@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/php/config.php';
 
-$sqlFile = __DIR__ . '/uhambo_voyages.sql';
+$sqlFile = __DIR__ . '/database/uhambo_voyages.sql';
 if (!file_exists($sqlFile)) {
     die('Fichier SQL introuvable.');
 }
